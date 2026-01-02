@@ -1,0 +1,45 @@
+    Algorithm SumOfDistinctElements
+    Variables
+    A, B : arrays of integer
+    n, m : integer
+    i, j : integer
+    sum : integer
+    found : booleanF
+
+    Begin
+    Read n
+    Read A
+
+    Read m
+    Read B
+
+    sum ← 0
+
+    // Check elements of the first array
+    For i ← 0 to n-1 do
+        found ← false
+        For j ← 0 to m-1 do
+            If A[i] = B[j] then
+                found ← true
+            End If
+        End For
+        If found = false then
+            sum ← sum + A[i]
+        End If
+    End For
+
+    // Check elements of the second array
+    For i ← 0 to m-1 do
+        found ← false
+        For j ← 0 to n-1 do
+            If B[i] = A[j] then
+                found ← true
+            End If
+        End For
+        If found = false then
+            sum ← sum + B[i]
+        End If
+    End For
+
+    Print "Sum of distinct elements = ", sum
+    End
